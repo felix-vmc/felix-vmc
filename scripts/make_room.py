@@ -89,6 +89,25 @@ BBBBBBBBBB
 ..BBDDBB..
 ..BBBBBB..
 """
+MUG = """
+LLLLLLLL..
+LKKKKKKL..
+MMMMMMMMMM
+MMWWWWMM.M
+MMWWWWMM.M
+MMMMMMMMMM
+MMMMMMMM..
+.DDDDDD...
+"""
+WISP = """
+.S
+.S
+S.
+S.
+.S
+.S
+S.
+"""
 PLANT = """
 .........G..........
 ....GG..GG..GG......
@@ -243,11 +262,11 @@ def monitor(t):
 def desk(t):
     out = [rect(78, 88, 140, 4, t["wood"]), rect(78, 92, 140, 2, t["wood_dark"])]
     out += [rect(82, 94, 4, 16, t["wood_dark"]), rect(210, 94, 4, 16, t["wood_dark"])]
-    # Mug with steam
-    out += [rect(81, 81, 6, 7, "#4fa3b5"), rect(87, 83, 2, 1, "#4fa3b5"), rect(88, 84, 1, 2, "#4fa3b5"),
-            rect(87, 86, 2, 1, "#4fa3b5"), rect(82, 83, 4, 2, "#f7edd8")]  # fmt: skip
-    for i, x in enumerate((82, 84)):
-        out.append(rect(x, 77 - i, 1, 3, t["zzz"], f'class="steam" style="animation-delay:-{i * 1.5}s"'))
+    # Coffee mug, left of the monitor. The steam is drawn first, so it rises from behind the rim.
+    for i, (x, y) in enumerate(((81, 73), (85, 71))):
+        wisp = sprite(WISP, x, y, {"S": t["zzz"]})
+        out.append(f'<g class="steam" opacity="0.6" style="animation-delay:-{i * 2.4:.1f}s">{wisp}</g>')
+    out.append(sprite(MUG, 80, 80, {"L": "#8fd0dc", "K": "#5a3414", "M": "#4fa3b5", "W": "#f7edd8", "D": "#37798a"}))
     # Cat, asleep, tail over the edge of the desk
     out.append(sprite(CAT, 195, 80, {"O": "#f0a04b", "S": "#c9772b", "K": "#5a3414", "P": "#f7b7a3", "W": "#fff1dc"}))
     out.append(f'<g class="frame-a">{rect(196, 87, 2, 9, "#f0a04b")}{rect(194, 95, 3, 2, "#c9772b")}</g>')
@@ -312,7 +331,7 @@ def room():
 .blink{{animation:blink 20s infinite}}@keyframes blink{{0%,60%{{opacity:1}}60.1%,100%{{opacity:0}}}}
 .flicker{{animation:flicker 9s infinite}}@keyframes flicker{{0%,91%,93%,95%,100%{{opacity:1}}92%,94%{{opacity:.45}}}}
 .cursor{{animation:cur 1s steps(1) infinite}}@keyframes cur{{50%{{opacity:0}}}}
-.steam{{animation:steam 3s steps(6) infinite}}@keyframes steam{{from{{opacity:.7;transform:translateY(2px)}}to{{opacity:0;transform:translateY(-5px)}}}}
+.steam{{animation:steam 4.8s infinite}}@keyframes steam{{0%{{opacity:0;transform:translateY(4px);animation-timing-function:steps(4)}}33.33%{{opacity:.8;transform:translateY(0);animation-timing-function:steps(8)}}100%{{opacity:0;transform:translateY(-8px)}}}}
 .zzz{{animation:zzz 4.8s steps(12) infinite}}@keyframes zzz{{from{{opacity:.9;transform:translate(0,0)}}to{{opacity:0;transform:translate(6px,-14px)}}}}
 .second{{animation:second 60s steps(60) infinite}}@keyframes second{{to{{transform:rotate(360deg)}}}}
 .walk{{animation:walk 40s steps(320) infinite}}@keyframes walk{{from{{transform:translateX(290px)}}to{{transform:translateX(-30px)}}}}
